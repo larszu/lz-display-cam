@@ -284,7 +284,10 @@ def main():
     ap.add_argument('--bands', type=float, default=1.0, help='refresh / PWM banding')
     ap.add_argument('--noise', type=float, default=1.0, help='sensor noise')
     ap.add_argument('--sensor', type=float, default=3.56, help='sensor px per output px (3.56 = 4K sensor)')
+    ap.add_argument('--fps', type=int, default=30, help='output frame rate; record with Recorder.FPS set to the same value')
     a = ap.parse_args()
+    global FPS
+    FPS = a.fps
 
     rng = np.random.default_rng(a.seed)
     ts, files = load_frames(a.frames)
