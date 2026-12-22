@@ -5,7 +5,7 @@ cd "$(dirname "$0")"
 SDK="/Library/Application Support/Blackmagic Design/DaVinci Resolve/Developer/OpenFX"
 python3 gen.py
 B=build; rm -rf "$B"; mkdir -p "$B"
-FL=(-std=c++17 -O2 -fvisibility=hidden -arch arm64 -arch x86_64 -mmacosx-version-min=11.0 -I"$SDK/OpenFX-1.4/include" -I"$SDK/Support/include" -I. -Wno-deprecated-declarations)
+FL=(-MD -std=c++17 -O2 -fvisibility=hidden -arch arm64 -arch x86_64 -mmacosx-version-min=11.0 -I"$SDK/OpenFX-1.4/include" -I"$SDK/Support/include" -I. -Wno-deprecated-declarations)
 for f in ofxsCore ofxsImageEffect ofxsInteract ofxsLog ofxsMultiThread ofxsParams ofxsProperty ofxsPropertyValidation; do
   clang++ "${FL[@]}" -c "$SDK/Support/Library/$f.cpp" -o "$B/$f.o" &
 done
@@ -14,7 +14,7 @@ clang++ "${FL[@]}" -c CpuKernel.cpp -o "$B/CpuKernel.o" &
 clang++ "${FL[@]}" -c MetalKernel.mm -o "$B/MetalKernel.o" &
 wait
 OUT="$B/LZDisplayCam.ofx.bundle/Contents"
-mkdir -p "$OUT/MacOS"
+mkdir -p "$OUT/MacOS" "$OUT/Resources"
 clang++ "$B"/*.o -o "$OUT/MacOS/LZDisplayCam.ofx" -bundle -fvisibility=hidden -arch arm64 -arch x86_64 -mmacosx-version-min=11.0 -framework Metal -framework AppKit
 cat > "$OUT/Info.plist" <<'P'
 <?xml version="1.0" encoding="UTF-8"?>
@@ -28,5 +28,7 @@ cat > "$OUT/Info.plist" <<'P'
 <key>CFBundleVersion</key><string>1.1</string>
 </dict></plist>
 P
+python3 ../installer/drittlizenzen.py --pruefen "$B"
+cp ../THIRD_PARTY_NOTICES.txt "$OUT/Resources/"
 codesign --force --sign - "$B/LZDisplayCam.ofx.bundle" 2>/dev/null || true
 echo "Gebaut: $PWD/$B/LZDisplayCam.ofx.bundle"

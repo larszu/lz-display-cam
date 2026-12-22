@@ -25,6 +25,7 @@ cat > "$W/distribution.xml" <<D
   <title>LZ Display Cam $V</title>
   <welcome file="welcome.html"/>
   <license file="LICENSE.txt"/>
+  <readme file="THIRD_PARTY_NOTICES.txt"/>
   <options customize="never" require-scripts="false" hostArchitectures="arm64,x86_64"/>
   <domains enable_localSystem="true"/>
   <pkg-ref id="de.zumpelars.displaycam"/>
@@ -33,7 +34,7 @@ cat > "$W/distribution.xml" <<D
   <pkg-ref id="de.zumpelars.displaycam" version="$V" onConclusion="none">component.pkg</pkg-ref>
 </installer-gui-script>
 D
-mkdir -p "$W/res"; cp LICENSE "$W/res/LICENSE.txt"
+mkdir -p "$W/res"; cp LICENSE "$W/res/LICENSE.txt"; cp THIRD_PARTY_NOTICES.txt "$W/res/"
 cat > "$W/res/welcome.html" <<H
 <html><body style="font-family:-apple-system,Helvetica;font-size:13px">
 <h2>LZ Display Cam $V</h2>
