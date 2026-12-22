@@ -78,6 +78,6 @@ Installieren: `.pkg` aus dem [neuesten Release](https://github.com/larszu/lz-dis
 
 ## Licence
 
-Free to use, also commercially. Source available, not open source: see [LICENSE](LICENSE). Public Sans fonts under the SIL Open Font License.
+Free to use, also commercially. Source available, not open source: see [LICENSE](LICENSE). Third-party parts of the plugin (OpenFX) and their licence texts: [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt), shown by the installer and shipped inside the plugin bundle (`Contents/Resources`). `installer/drittlizenzen.py` generates the file; the build stops if a component is missing. The Public Sans fonts of the command-line pipeline are under the SIL Open Font License (`skill/display-cam/fonts/OFL.txt`).
 
 Made by **Lars Zumpe Medienproduktion** · [zumpelars.de](https://zumpelars.de)
