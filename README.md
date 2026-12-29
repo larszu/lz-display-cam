@@ -1,5 +1,7 @@
 # LZ Display Cam
 
+[Product page](https://display-cam.zumpelars.de/en/) · [Downloads](https://display-cam.zumpelars.de/en/#download) · Free to use.
+
 **Screen recordings that look filmed, not captured.**
 A free DaVinci Resolve plugin that turns a clean screen recording into a hand-held shot of a real monitor: the subpixel moiré, the reflection of a window, the refresh bands, the slight wobble of a phone in your hand.
 
